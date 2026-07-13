@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecocarevets Animal Clinic | Eco-Friendly Pet Care in Port Harcourt</title>
+<meta name="description" content="Ecocarevets Animal Clinic - Professional, eco-conscious veterinary care in Woji, Port Harcourt, Rivers State.">
+<style>
+  :root{
+    --green: #2E7D32;
+    --green-dark: #1B5E20;
+    --white: #FFFFFF;
+    --light-green: #E8F5E9;
+    --dark-gray: #1F2937;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--dark-gray);
+    line-height: 1.6;
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  a { text-decoration:none; color:inherit; }
+  ul { list-style:none; }
+  img { max-width:100%; display:block; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section-tag {
+    display:inline-block;
+    background: var(--light-green);
+    color: var(--green-dark);
+    font-weight:600;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+    color: var(--dark-gray);
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+
+  .section-subtitle {
+    color: #555;
+    max-width: 600px;
+    margin: 0 auto 50px;
+    font-size: 1.05rem;
+  }
+
+  .center { text-align:center; }
+
+  .btn {
+    display:inline-block;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor:pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: var(--white);
+  }
+  .btn-primary:hover {
+    background: var(--green-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(46,125,50,0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+  }
+  .btn-outline:hover {
+    background: var(--white);
+    color: var(--green-dark);
+    transform: translateY(-3px);
+  }
+
+  /* NAVBAR */
+  header {
+    position: fixed;
+    top:0; left:0; right:0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.97);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+  }
+
+  nav {
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--green-dark);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .logo span { color: var(--dark-gray); font-weight:400; font-size:0.85rem; display:block; }
+
+  .nav-links {
+    display:flex;
+    gap: 32px;
+    align-items:center;
+  }
+
+  .nav-links a {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--dark-gray);
+    position: relative;
+    padding: 6px 0;
+  }
+  .nav-links a::after {
+    content:'';
+    position:absolute;
+    bottom:0; left:0;
+    width:0; height:2px;
+    background: var(--green);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover::after { width:100%; }
+
+  .nav-cta {
+    background: var(--green);
+    color: var(--white) !important;
+    padding: 10px 22px;
+    border-radius: 8px;
+  }
+  .nav-cta:hover { background: var(--green-dark); }
+  .nav-cta::after { display:none; }
+
+  .hamburger {
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+    z-index: 1100;
+  }
+  .hamburger span {
+    width: 26px;
+    height: 3px;
+    background: var(--green-dark);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display:flex;
+    align-items:center;
+    padding-top: 90px;
+    background: linear-gradient(rgba(27,94,32,0.75), rgba(27,94,32,0.55)),
+      url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    color: var(--white);
+    overflow:hidden;
+  }
+
+  .hero-content {
+    max-width: 700px;
+    padding: 60px 0;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity:1; transform: translateY(0); }
+  }
+
+  .rating-badge {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(6px);
+    padding: 8px 18px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .stars { color: #FFD54F; letter-spacing: 2px; }
+
+  .hero h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+    line-height: 1.15;
+  }
+
+  .hero p.tagline {
+    font-size: 1.3rem;
+    margin-bottom: 34px;
+    color: var(--light-green);
+    font-weight: 500;
+  }
+
+  .hero-buttons {
+    display:flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  /* SECTIONS GENERAL */
+  section { padding: 100px 0; }
+  .bg-light { background: var(--light-green); }
+
+  /* ABOUT */
+  .about-grid {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items:center;
+  }
+
+  .about-img {
+    border-radius: 16px;
+    overflow:hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  }
+
+  .about-img img {
+    width:100%;
+    height: 420px;
+    object-fit: cover;
+  }
+
+  .about-text p {
+    margin-bottom: 18px;
+    color: #444;
+    font-size: 1.05rem;
+  }
+
+  .about-points {
+    margin-top: 24px;
+    display:grid;
+    gap: 14px;
+  }
+  .about-points li {
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    font-weight: 600;
+    color: var(--dark-gray);
+  }
+  .about-points .icon-check {
+    width: 26px; height:26px;
+    background: var(--green);
+    color:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 0.85rem;
+    flex-shrink:0;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .service-card {
+    background: var(--white);
+    border: 1px solid #eee;
+    border-radius: 14px;
+    padding: 36px 28px;
+    text-align:center;
+    transition: all 0.35s ease;
+    opacity:0;
+    transform: translateY(30px);
+  }
+  .service-card.visible {
+    opacity:1;
+    transform: translateY(0);
+  }
+
+  .service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 35px rgba(46,125,50,0.15);
+    border-color: var(--green);
+  }
+
+  .service-icon {
+    width: 70px; height:70px;
+    background: var(--light-green);
+    border-radius: 50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin: 0 auto 20px;
+    font-size: 2rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: var(--green-dark);
+  }
+  .service-card p { color:#666; font-size:0.95rem; }
+
+  /* WHY CHOOSE US */
+  .why-grid {
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 26px;
+  }
+
+  .why-card {
+    text-align:center;
+    padding: 40px 22px;
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    opacity:0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+  }
+  .why-card.visible { opacity:1; transform: translateY(0); }
+  .why-card:hover { box-shadow: 0 16px 34px rgba(46,125,50,0.18); }
+
+  .why-icon {
+    font-size: 2.6rem;
+    margin-bottom: 16px;
+  }
+
+  .why-card h3 {
+    color: var(--green-dark);
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+  }
+  .why-card p { color:#666; font-size: 0.92rem; }
+
+  /* CONTACT */
+  .contact-grid {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+  }
+
+  .contact-info-card {
+    background: var(--green-dark);
+    color: var(--white);
+    padding: 40px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+  }
+
+  .contact-info-card .info-row {
+    display:flex;
+    align-items:flex-start;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .contact-info-card .info-row:last-child { margin-bottom: 0; }
+
+  .info-icon {
+    width: 44px; height:44px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.2rem;
+    flex-shrink:0;
+  }
+
+  .info-row a, .info-row span { color: var(--light-green); }
+  .info-row strong { display:block; color:white; margin-bottom:2px; }
+
+  .map-embed {
+    border-radius: 16px;
+    overflow:hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+  .map-embed iframe {
+    width:100%;
+    height: 260px;
+    border:0;
+    display:block;
+  }
+
+  .contact-form {
+    background: var(--white);
+    border: 1px solid #eee;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display:block;
+    font-weight:600;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: var(--dark-gray);
+  }
+  .form-group input,
+  .form-group textarea {
+    width:100%;
+    padding: 13px 16px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline:none;
+    border-color: var(--green);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  .form-submit {
+    width:100%;
+    background: var(--green);
+    color:white;
+    border:none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    transition: background 0.3s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+  }
+  .form-submit:hover { background: var(--green-dark); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark-gray);
+    color: #ccc;
+    padding: 60px 0 24px;
+  }
+
+  .footer-grid {
+    display:grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .footer-logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 14px;
+    display:block;
+  }
+
+  footer h4 {
+    color: var(--white);
+    margin-bottom: 18px;
+    font-size: 1.05rem;
+  }
+
+  footer ul li { margin-bottom: 10px; }
+  footer ul li a:hover { color: var(--light-green); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    text-align:center;
+    font-size: 0.88rem;
+    color: #999;
+  }
+
+  /* FLOATING WHATSAPP */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 26px;
+    right: 26px;
+    background: #25D366;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    z-index: 999;
+    transition: transform 0.3s ease;
+    animation: pulse 2.4s infinite;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); }
+  .whatsapp-float svg { width: 32px; height:32px; fill:white; }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+    70% { box-shadow: 0 0 0 16px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+  }
+
+  /* SCROLL REVEAL GENERIC */
+  .reveal {
+    opacity:0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity:1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 700px) {
+    .nav-links {
+      position: fixed;
+      top:0; right:-100%;
+      width: 75%;
+      height: 100vh;
+      background: var(--white);
+      flex-direction:column;
+      justify-content:center;
+      align-items:flex-start;
+      padding: 40px;
+      gap: 28px;
+      transition: right 0.4s ease;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    }
+    .nav-links.open { right:0; }
+    .hamburger { display:flex; }
+    .hero h1 { font-size: 2.2rem; }
+    .hero p.tagline { font-size: 1.05rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; text-align:center; }
+    .footer-grid .info-row { justify-content:center; }
+    section { padding: 70px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <a href="#home" class="logo">🐾Ecocarevets<span>Animal Clinic</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Book Now</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="rating-badge"><span class="stars">★★★★★</span> 5.0/5 (5 Google Reviews)</div>
+      <h1>Ecocarevets Animal Clinic</h1>
+      <p class="tagline">Eco-Friendly Care for Your Beloved Pets</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">Book Appointment</a>
+        <a href="#services" class="btn btn-outline">Our Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=900&q=80" alt="Veterinarian caring for a dog at Ecocarevets Animal Clinic">
+      </div>
+      <div class="about-text reveal">
+        <span class="section-tag">About Us</span>
+        <h2 class="section-title">Compassionate, Eco-Conscious Veterinary Care</h2>
+        <p>Ecocarevets Animal Clinic is a professional veterinary practice based in Woji, Port Harcourt, dedicated to providing compassionate and eco-conscious care for your pets. We combine modern veterinary medicine with a genuine love for animals.</p>
+        <p>Proudly serving pet owners across Rivers State, our team is committed to the health, comfort, and happiness of every animal that walks — or is carried — through our doors.</p>
+        <ul class="about-points">
+          <li><span class="icon-check">✓</span> Serving Woji, Obio/Akpor & Rivers State</li>
+          <li><span class="icon-check">✓</span> Eco-friendly, sustainable clinic practices</li>
+          <li><span class="icon-check">✓</span> Trusted by pet owners — 5.0/5 rating</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="bg-light">
+  <div class="container center">
+    <span class="section-tag">What We Offer</span>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-subtitle" style="margin-left:auto;margin-right:auto;">Comprehensive veterinary services to keep your pets healthy and happy, delivered with care and expertise.</p>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">🩺</div><h3>General Check-ups</h3><p>Routine wellness exams to keep your pet in top health year-round.</p></div>
+      <div class="service-card"><div class="service-icon">💉</div><h3>Vaccinations</h3><p>Complete vaccination programs to protect against common pet diseases.</p></div>
+      <div class="service-card"><div class="service-icon">🏥</div><h3>Surgery</h3><p>Safe, professional surgical procedures performed by experienced vets.</p></div>
+      <div class="service-card"><div class="service-icon">💊</div><h3>Pet Pharmacy</h3><p>On-site pharmacy stocked with quality medication for your pet's needs.</p></div>
+      <div class="service-card"><div class="service-icon">🔬</div><h3>Laboratory Services</h3><p>Accurate diagnostic testing to detect and treat conditions early.</p></div>
+      <div class="service-card"><div class="service-icon">🚑</div><h3>Emergency Care</h3><p>Prompt emergency veterinary attention when your pet needs it most.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why-us">
+  <div class="container center">
+    <span class="section-tag">Why Choose Us</span>
+    <h2 class="section-title">Trusted Pet Care in Port Harcourt</h2>
+    <p class="section-subtitle" style="margin-left:auto;margin-right:auto;">Here's what sets Ecocarevets Animal Clinic apart from the rest.</p>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">👨‍⚕️</div><h3>Experienced Vets</h3><p>Skilled veterinary professionals dedicated to your pet's wellbeing.</p></div>
+      <div class="why-card"><div class="why-icon">🌿</div><h3>Eco-Friendly Approach</h3><p>Sustainable practices that care for animals and the environment.</p></div>
+      <div class="why-card"><div class="why-icon">⭐</div><h3>5.0/5 Rating</h3><p>Rated 5.0 out of 5 by pet owners across Rivers State.</p></div>
+      <div class="why-card"><div class="why-icon">🐶</div><h3>Caring Environment</h3><p>A calm, welcoming space designed for stress-free visits.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-light">
+  <div class="container">
+    <div class="center">
+      <span class="section-tag">Get In Touch</span>
+      <h2 class="section-title">Book an Appointment</h2>
+      <p class="section-subtitle" style="margin-left:auto;margin-right:auto;">Reach out to us and give your pet the care they deserve.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-info-card">
+          <div class="info-row">
+            <div class="info-icon">📞</div>
+            <div><strong>Call Us</strong><a href="tel:+2349027647516">0902 764 7516</a></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📍</div>
+            <div><strong>Visit Us</strong><span>Landmark (New Covenant Anglican Church), by De Young Roundabout, Aka's Plaza, New Elelenwo-JDP Road, Elelenwo Rd, Woji, Obio/Akpor, Rivers State</span></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">⭐</div>
+            <div><strong>Rating</strong><span>5.0/5 from 5 Google Reviews</span></div>
+          </div>
+        </div>
+        <div class="map-embed">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1578.999999999999!2d7.0786312!3d4.8233407!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1069cd8ca6dc8c53%3A0x2c3fa9f18e9f469a!2sEcocarevets%20Animal%20Clinic!5e0!3m2!1sen!2sng!4v1699999999999"
+            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ecocarevets Animal Clinic Location"></iframe>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <form id="bookingForm">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="Your phone number" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Your email">
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell us about your pet and what you need..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            <span>Send Booking via WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-logo">🐾 Ecocarevets Animal Clinic</span>
+        <p>Eco-friendly care for your beloved pets in Woji, Port Harcourt, Rivers State.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-us">Why Choose Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>📞 <a href="tel:+2349027647516">0902 764 7516</a></li>
+          <li>📍 Woji, Obio/Akpor, Rivers State</li>
+          <li>⭐ 5.0/5 (5 Google Reviews)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; <span id="year"></span> Ecocarevets Animal Clinic. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/2349027647516?text=Hello%20Ecocarevets%20Animal%20Clinic%2C%20I%27d%20like%20to%20book%20an%20appointment%20for%20my%20pet."
+   class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.04 3.67C14.25 3.67 16.32 4.53 17.89 6.09C19.45 7.66 20.31 9.73 20.3 11.92C20.3 16.46 16.58 20.17 12.03 20.17C10.56 20.17 9.12 19.78 7.85 19.05L7.55 18.87L4.43 19.7L5.27 16.65L5.08 16.34C4.28 15.03 3.86 13.5 3.86 11.91C3.87 7.37 7.5 3.67 12.04 3.67M8.53 6.33C8.37 6.33 8.1 6.39 7.87 6.64C7.65 6.89 7 7.5 7 8.71C7 9.93 7.89 11.1 8 11.27C8.14 11.44 9.76 13.95 12.25 15C12.84 15.27 13.3 15.42 13.66 15.53C14.25 15.72 14.79 15.69 15.22 15.63C15.7 15.56 16.68 15.03 16.89 14.46C17.1 13.89 17.1 13.4 17.04 13.29C16.97 13.19 16.81 13.13 16.56 13C16.31 12.88 15.09 12.28 14.87 12.2C14.64 12.11 14.5 12.08 14.31 12.31C14.15 12.53 13.67 13.08 13.5 13.29C13.37 13.44 13.24 13.46 13 13.34C12.74 13.21 11.94 12.94 11 12.1C10.26 11.44 9.77 10.63 9.62 10.38C9.5 10.14 9.61 10 9.73 9.88C9.84 9.77 10 9.58 10.1 9.43C10.24 9.29 10.28 9.18 10.36 9C10.44 8.83 10.4 8.68 10.34 8.55C10.28 8.43 9.77 7.19 9.55 6.69C9.35 6.19 9.13 6.24 8.96 6.24C8.81 6.24 8.65 6.24 8.53 6.33Z"/></svg>
+</a>
+
+<script>
+  // Mobile nav toggle
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll reveal animations
+  const revealEls = document.querySelectorAll('.reveal, .service-card, .why-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Contact form -> WhatsApp
+  document.getElementById('bookingForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    let text = `Hello Ecocarevets Animal Clinic, I'd like to book an appointment.%0A%0A`;
+    text += `*Name:* ${encodeURIComponent(name)}%0A`;
+    text += `*Phone:* ${encodeURIComponent(phone)}%0A`;
+    if (email) text += `*Email:* ${encodeURIComponent(email)}%0A`;
+    text += `*Message:* ${encodeURIComponent(message)}`;
+
+    const whatsappURL = `https://wa.me/2349027647516?text=${text}`;
+    window.open(whatsappURL, '_blank');
+  });
+</script>
+
+</body>
+</html>
